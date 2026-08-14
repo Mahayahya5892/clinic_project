@@ -21,12 +21,12 @@ class Admission(models.Model):
     from django.db import models
 
 class Appointment(models.Model):
-    patient_name = models.CharField(max_length=150, verbose_name="اسم المريض")
-    doctor_name = models.CharField(max_length=150, verbose_name="اسم الطبيب")
-    date = models.DateField(verbose_name="تاريخ الموعد")
-    time = models.TimeField(verbose_name="وقت الموعد")
-    reason = models.TextField(blank=True, null=True, verbose_name="سبب الزيارة")
+    patient_name = models.CharField(max_length=150, verbose_name="Nom du patient")
+    doctor_name = models.CharField(max_length=150, verbose_name="Nom du médecin")
+    date = models.DateField(verbose_name="Date du rendez-vous")
+    time = models.TimeField(verbose_name="Heure du rendez-vous")
+    reason = models.TextField(blank=True, null=True, verbose_name="Motif de la visite")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"موعد {self.patient_name} مع {self.doctor_name} - {self.date}"
+        return f"{self.patient_name} {self.doctor_name} - {self.date}"
