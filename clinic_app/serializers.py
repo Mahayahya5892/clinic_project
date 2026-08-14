@@ -1,12 +1,15 @@
 from rest_framework import serializers
-from .models import Patient
 from .models import Appointment
+from base.serializers import PatientSerializer
+from .models import Constante
 
-class PatientSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Patient
-        fields = '__all__'
 class AppointmentSerializer(serializers.ModelSerializer):
+    patient_detail = PatientSerializer(source='patient', read_only=True)
     class Meta:
-        model = Appointment       
-        fields = '__all__' # أو fields = '__all__'
+        model = Appointment
+        fields = '__all__'
+
+class ConstanteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Constante
+        fields = '__all__'

@@ -1,19 +1,5 @@
 from django.db import models
-
-class Patient(models.Model):
-    SEX_CHOICES = (
-        ('M', 'Masculin'),
-        ('F', 'Feminin'),
-    )
-    nom = models.CharField(max_length=50)
-    prenom = models.CharField(max_length=50)
-    telephone = models.CharField(max_length=20)
-    date_naissance = models.DateField()
-    sexe = models.CharField(max_length=1, choices=SEX_CHOICES)
-
-    def __str__(self):
-        return f"{self.prenom} {self.nom}"
-
+from base.models import Patient
 class Admission(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
     date_admission = models.DateTimeField(auto_now_add=True)
@@ -30,3 +16,21 @@ class Appointment(models.Model):
 
     def __str__(self):
         return f"{self.patient_name} {self.doctor_name} - {self.date}"
+
+class Constante(models.Model):
+    URGENCY_CHOICES = [
+        ('VERT', 'Vert (Normal / Stable)'),
+        ('JAUNE', 'Jaune (Attention / Modéré)'),
+        ('ROUGE', 'Rouge (Urgent / Critique)'),
+        ('GRIS', 'Gris (Incertain / En attente)'),
+    ]
+    
+    patient = models.ForeignKey(Patient, on_delete=models.CASCADE)
+    temperature = models.FloatField(blank=True, null=True)
+    blood_pressure = models.CharField(max_length=20, blank=True, null=True)
+    blood_sugar = models.FloatField(blank=True, null=True)
+    urgency_degree = models.CharField(max_length=10, choices=URGENCY_CHOICES, default='VERT')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Constantes pour {self.patient.first_name} - {self.urgency_degree}"

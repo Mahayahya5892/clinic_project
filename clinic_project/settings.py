@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     
     # Our local apps
     'clinic_app',
+    'base',
 ]
 
 MIDDLEWARE = [

@@ -12,7 +12,7 @@ class User(AbstractUser):
 
 # 2. نموذج المريض
 class Patient(models.Model):
-    SEX_CHOICES = (
+    GENDER_CHOICES = (
         ('M', 'Masculin'),
         ('F', 'Feminin'),
     )
@@ -20,7 +20,7 @@ class Patient(models.Model):
     prenom = models.CharField(max_length=50)
     telephone = models.CharField(max_length=20)
     date_naissance = models.DateField()
-    sexe = models.CharField(max_length=1, choices=SEX_CHOICES)
+    gender = models.CharField(max_length=1, choices=GENDER_CHOICES)
     def __str__(self):
         return f"{self.prenom} {self.nom}"
 
