@@ -45,7 +45,7 @@ class MedicamentViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
 class ConsultationViewSet(viewsets.ModelViewSet):
-    queryset = Medicament.objects.all()
+    queryset = Consultation.objects.all()
     serializer_class = ConsultationSerializer
     permission_classes = [permissions.IsAuthenticated]
 
@@ -60,7 +60,7 @@ class ConsultationViewSet(viewsets.ModelViewSet):
         serializer.save(medecin=self.request.user)
 
 class AppointmentViewSet(viewsets.ModelViewSet):
-    queryset = Medicament.objects.all()
+    queryset = Appointment.objects.all()
     serializer_class = AppointmentSerializer
     permission_classes = [permissions.IsAuthenticated]
 
