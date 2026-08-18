@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth.models import User
 
 class Patient(models.Model):
@@ -20,14 +21,21 @@ class Admission(models.Model):
         ('Chez le medecin', 'Chez le medecin'),
         ('Fini', 'Fini'),
     ]
+    URGENCY_CHOICES = [
+        ('normal', 'Normal'),
+        ('urgent', 'Urgent'),
+        ('tres_urgent', 'Très Urgent'),
+    ]
     
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name='admissions')
     motif = models.TextField(verbose_name="Motif de consultation", blank=True, null=True)
+    date_admission = models.DateTimeField(default=timezone.now)
+    degre_urgence = models.CharField(max_length=20, choices=URGENCY_CHOICES, default='normal')
     created_at = models.DateTimeField(auto_now_add=True)
     statut = models.CharField(max_length=50, choices=STATUT_CHOICES, default='En attente')
 
     def __str__(self):
-        return f"Admission de {self.patient} le {self.created_at.strftime('%Y-%m-%d %H:%M')}"
+      return f"Admission #{self.id} - {self.patient} ({self.status})"
 
 class Constante(models.Model):
     URGENCY_CHOICES = [
@@ -68,6 +76,23 @@ class Consultation(models.Model):
 
     def __str__(self):
         return f"Consultation par Dr. {self.medecin} pour {self.admission.patient}"
+
+class Ordonnance(models.Model):
+    consultation = models.OneToOneField('Consultation', on_delete=models.CASCADE, related_name='ordonnance')
+    date_creation = models.DateTimeField(auto_now_add=True)
+    notes = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return f"Ordonnance #{self.id} pour Consultation #{self.consultation.id}"
+
+class LigneOrdonnance(models.Model):
+    ordonnance = models.ForeignKey(Ordonnance, on_delete=models.CASCADE, related_name='lignes')
+    medicament = models.CharField(max_length=150) 
+    posologie = models.CharField(max_length=200)   
+    duree = models.CharField(max_length=100)       
+
+    def __str__(self):
+        return f"{self.medicament} - {self.posologie}"
 
 class Appointment(models.Model):
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, null=True, blank=True, related_name='appointments')
